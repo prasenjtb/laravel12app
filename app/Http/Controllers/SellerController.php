@@ -9,6 +9,10 @@ use App\Models\Product;
 class SellerController extends Controller
 {
     //
+    function index(Seller $key){
+        return $key;    //->all()
+    }
+
     function list(){
         //return Seller::find(1)->productData;
         return Seller::find(2)->productData;

@@ -19,5 +19,6 @@
              @error('phone') <span class="error">{{ $message }}</span> @enderror
          </div>
          <button type="submit">Save Student</button>
+         <button type="button" onclick="window.location='{{ route('students.index') }}'">Cancel</button>
      </form>
 </div>

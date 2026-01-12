@@ -61,15 +61,18 @@ Route::get('userlist', [UserController::class, 'users']);
 Route::get('users', [UserController::class, 'getUser']);
 Route::get('queries', [UserController::class, 'queries']);
 
-Route::get('/students', [StudentController::class, 'getStudents']);
-Route::view('addstudent', 'add-student');
+//Students
+Route::get('/students', [StudentController::class, 'getStudents'])->name('students.index');
+Route::view('addstudent', 'add-student')->name('students.add');
 Route::post('addstudent', [StudentController::class, 'addStudent']);
 Route::get('deletestudent/{id}', [StudentController::class, 'delete']);
-Route::get('editstudent/{id}', [StudentController::class, 'editStudent']);
+Route::get('editstudent/{id}', [StudentController::class, 'editStudent'])->name('students.edit');
 Route::put('updatestudent', [StudentController::class, 'updateStudent']);
 
 Route::get('searchstudent', [StudentController::class, 'searchStudent']);
 Route::post('deletemultistudent', [StudentController::class, 'deleteMultiStudents']);
+
+//Route::post('/student/store', [StudentController::class, 'store'])->name('student.store');
 
 Route::view('login', 'login');
 Route::view('profile', 'profile');
@@ -81,8 +84,10 @@ Route::view('uploadimage', 'imageupload');
 Route::post('uploadimage', [ImageController::class, 'uploadImage']);
 Route::get('imagedisplay', [ImageController::class, 'imageList']);
 
-Route::get('list', [SellerController::class,'list']);
+Route::get('sellerlist', [SellerController::class,'list']);
 Route::get('many-rel',[SellerController::class,'manyRel']);
 Route::get('many-to-one',[SellerController::class,'manyToOne']);
 
 Route::get('test', [TestController::class, 'index']);
+
+Route::get('seller/{key:name}', [SellerController::class, 'index']);

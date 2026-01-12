@@ -1,6 +1,7 @@
 <div>
     <!-- Because you are alive, everything is possible. - Thich Nhat Hanh -->
-     <h1>Edit Student</h1>
+     <h1>Edit Student ( {{$count}})</h1>
+     <h5>Created : @datetime($student->created_at)</h5>
      <form method="POST" action="/updatestudent">
         @csrf
         <input type="hidden" name="_method" value="PUT">
@@ -21,6 +22,6 @@
          </div>
          <input type="hidden" name="id" value="{{ $student->id }}">
          <button type="submit">Update Student</button>
-         <a href="/students">Cancel</a>
+         <button type="button" onclick="window.location='{{ route('students.index') }}'">Cancel</button>
      </form>
 </div>
